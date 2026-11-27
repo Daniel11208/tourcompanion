@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="TourCompanion — идеи для поездок, маршруты и места, которые хочется сохранить.">
+  <title>TourCompanion — путешествуй своим маршрутом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="TourCompanion — на главную">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="m23.6 12.4-3.8 8.2-7.4 3 3.4-7.6 7.8-3.6Z"/><circle cx="18" cy="18" r="1.7"/></svg></span>
+      <span>tour<span>companion</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a class="nav-link active" href="#home">Главная</a>
+      <a class="nav-link" href="#destinations">Направления</a>
+      <a class="nav-link" href="#how">Как это работает</a>
+    </nav>
+    <div class="header-actions">
+      <button class="saved-link" id="savedToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>Избранное</span><b id="savedCount">0</b></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЁ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ</div>
+        <h1>Мир ближе,<br>чем <em>кажется.</em></h1>
+        <p class="hero-text">Находи места, которые откликаются. Собирай маршрут в своём ритме и отправляйся навстречу новому.</p>
+        <div class="hero-buttons"><a class="button button-dark" href="#destinations">Выбрать направление <span>↗</span></a><a class="text-button" href="#how"><span class="play-icon">▶</span> Как это работает</a></div>
+        <div class="traveler-note"><div class="avatar-stack"><span>А</span><span>М</span><span>И</span><span>+</span></div><p><b>2 400+</b> путешественников<br>уже нашли свой маршрут</p></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo" role="img" aria-label="Горное озеро на рассвете"></div>
+        <div class="photo-shade"></div>
+        <div class="photo-caption"><span class="caption-kicker">СЕЙЧАС В ТРЕНДЕ</span><strong>Алтай зовёт</strong><span class="caption-meta">Россия · 5 дней</span></div>
+        <div class="floating-note"><span class="weather-icon">☼</span><span><b>+18°</b><small>идеально для поездки</small></span></div>
+        <div class="photo-index">01 <i></i> 06</div>
+        <div class="hero-stamp"><span>GO<br>YOUR<br>WAY</span><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circleText" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#circleText">FIND YOUR OWN WAY · FIND YOUR OWN WAY · </textPath></text></svg></div>
+      </div>
+      <form class="search-bar" id="searchForm">
+        <label class="search-field destination-field"><span class="search-icon">⌕</span><span><small>КУДА ОТПРАВИМСЯ?</small><input id="searchInput" type="search" placeholder="Город или направление" autocomplete="off"></span></label>
+        <label class="search-field"><span class="field-icon">◷</span><span><small>КОГДА?</small><select id="seasonSelect"><option value="all">Любое время</option><option value="Весна">Весна</option><option value="Лето">Лето</option><option value="Осень">Осень</option><option value="Зима">Зима</option></select></span></label>
+        <label class="search-field"><span class="field-icon">⌁</span><span><small>НАСТРОЕНИЕ</small><select id="moodSelect"><option value="all">Любое</option><option value="Природа">Природа</option><option value="Город">Город</option><option value="Море">Море</option><option value="Культура">Культура</option></select></span></label>
+        <button class="search-submit" type="submit" aria-label="Найти направление"><span>Найти поездку</span><b>↗</b></button>
+      </form>
+    </section>
+
+    <section class="destinations section shell" id="destinations">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> ВЫБИРАЙ СВОЁ</div><h2>Куда отправимся?</h2><p>Проверенные идеи для путешествий — от тихих троп до шумных улиц.</p></div>
+        <a class="all-link" href="#destinationGrid">Все направления <span>↗</span></a>
+      </div>
+      <div class="category-row" role="group" aria-label="Фильтр по типу отдыха">
+        <button class="category-chip active" data-category="all" type="button">Все места <span>06</span></button>
+        <button class="category-chip" data-category="Природа" type="button">↟ Природа</button>
+        <button class="category-chip" data-category="Город" type="button">⌂ Город</button>
+        <button class="category-chip" data-category="Море" type="button">〰 Море</button>
+        <button class="category-chip" data-category="Культура" type="button">✳ Культура</button>
+      </div>
+      <div class="destination-grid" id="destinationGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>Пока ничего не нашли</h3><p>Попробуй изменить фильтры или поисковый запрос.</p><button class="button button-outline" id="resetFilters" type="button">Сбросить фильтры</button></div>
+      <div class="grid-footer"><span id="resultCount">Показаны 6 направлений</span><button class="load-more" id="showAll" type="button">Показать все <span>↓</span></button></div>
+    </section>
+
+    <section class="how-section" id="how"><div class="shell how-inner"><div class="how-copy"><div class="eyebrow light"><span class="eyebrow-dot"></span> ПРОСТО НАЧАТЬ</div><h2>Путешествие<br>начинается с <em>идеи.</em></h2><p>Мы собрали вдохновение, полезные детали и план поездки в одном месте. Тебе остаётся выбрать направление.</p><button class="button button-light" id="openPlanner" type="button">Собрать мой маршрут <span>↗</span></button></div><div class="steps"><article class="step"><span>01</span><div><h3>Найди вдохновение</h3><p>Выбери направление под настроение, сезон и свободное время.</p></div><b>↗</b></article><article class="step"><span>02</span><div><h3>Собери свой план</h3><p>Отметь длительность поездки и получи основу для маршрута.</p></div><b>↗</b></article><article class="step"><span>03</span><div><h3>Отправляйся в путь</h3><p>Сохрани любимые места и возвращайся к ним когда захочешь.</p></div><b>↗</b></article></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="m23.6 12.4-3.8 8.2-7.4 3 3.4-7.6 7.8-3.6Z"/><circle cx="18" cy="18" r="1.7"/></svg></span><span>tour<span>companion</span></span></a><span>Путешествуй своим маршрутом.</span><span>© TourCompanion, 2026</span></div></footer>
+
+  <dialog class="planner-dialog" id="plannerDialog" aria-labelledby="plannerTitle"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Закрыть">×</button></form><div class="dialog-content"><div class="eyebrow"><span class="eyebrow-dot"></span> МАРШРУТ ДЛЯ ТЕБЯ</div><h2 id="plannerTitle">Соберём поездку?</h2><p class="dialog-intro">Выбери направление и длительность — подготовим лёгкий план, с которого можно начать.</p><form id="plannerForm" class="planner-form"><label>Направление<select id="plannerDestination" required></select></label><label>Сколько дней?<select id="plannerDays"><option value="2">Выходные · 2 дня</option><option value="3" selected>Короткая поездка · 3 дня</option><option value="5">Небольшой отпуск · 5 дней</option><option value="7">Неделя приключений · 7 дней</option></select></label><button class="button button-dark" type="submit">Создать план <span>↗</span></button></form><div id="planResult" class="plan-result" hidden></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
